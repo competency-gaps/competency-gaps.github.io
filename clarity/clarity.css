@@ -1,29 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-@font-face {
-  font-family: "Charter";
-  font-style: normal;
-  font-weight: normal;
-  src: url("../assets/fonts/Charter/charter_regular.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Charter";
-  font-style: italic;
-  font-weight: normal;
-  src: url("../assets/fonts/Charter/charter_italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Charter";
-  font-style: normal;
-  font-weight: bold;
-  src: url("../assets/fonts/Charter/charter_bold.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Charter";
-  font-style: italic;
-  font-weight: bold;
-  src: url("../assets/fonts/Charter/charter_bold_italic.woff2") format("woff2");
-}
+/* ===================================================================
+   Column grid utilities from the Clarity template.
+
+   The font imports and the Charter @font-face block that upstream ships
+   here are dropped: main_free.css already declares Charter, code is set in
+   Inconsolata (linked from each page's <head>), and Poppins (upstream's
+   sans) is no longer used by this fork, so the requests were blocking
+   fetches for fonts nothing sets.
+   =================================================================== */
 .columns-12 {
   display: grid;
   -moz-column-gap: 2vw;
