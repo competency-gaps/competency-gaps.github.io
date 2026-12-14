@@ -1684,35 +1684,72 @@ div.container.blog#first-content div.blog-title .blog-intro p.venue + h1.title {
   padding-top: 0;
 }
 
-/* The hero's Paper / Code / Poster / Models / Data links: a frosted pill
-   with a soft drop shadow and a 1px inner highlight. */
+/* The hero's Paper / Code / Poster / Models / Data links: frosted pills with
+   a soft drop shadow and a 1px inner highlight. They share the shape, height
+   and type of the segmented controls in the hero figures and of the venue
+   pill: fully rounded, 38px tall, 13px semibold in sentence case. */
 .button.icon.frosted {
+  vertical-align: middle;
+  height: 38px;
+  padding: 0 17px 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   background-color: rgba(255, 255, 255, 0.45);
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
 }
-/* An inline <svg> in a .button.icon -- the Paper button's open book, both
-   pages filled -- sized and spaced like the Font Awesome glyphs beside it. */
+/* Each button leads with a line icon, inlined as
+   <svg class="btn-icon" viewBox="0 0 24 24">. The icons are Lucide's
+   (lucide.dev, ISC License), one per label on every site: Paper book-open,
+   Code code-xml, Poster image, Models boxes, Data database, Demo globe,
+   Overview video. */
 .button.icon .btn-icon {
-  height: 1.2em;
-  width: auto;
-  padding-left: 0.5em;
-  padding-bottom: 1px;
-  box-sizing: content-box;
   flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  margin-right: 0.5em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* The frosted frame around the hero figure. */
+/* The frosted panel beside the title that holds each page's teaser. Every
+   site uses this one box, so the panel is the same size on all of them: the
+   width of the hero column and a quarter taller than it is wide. Content is
+   centred vertically; a teaser that wants the whole height takes it with
+   height: 100%. */
 .cover-frame {
+  box-sizing: border-box;
   width: 100%;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: rgba(255, 255, 255, 0.9);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
   padding: 14px;
 }
+/* An embedded page sets its own padding. */
+.cover-frame.flush {
+  padding: 0;
+}
+.cover-frame > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 .cover-frame img {
   display: block;
   width: 100%;
+  min-height: 0;
+  object-fit: contain;
   margin: 0 0 10px 0;
   padding: 0;
 }
