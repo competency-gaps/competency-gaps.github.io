@@ -68,13 +68,13 @@
                 gap: 20px;
             }
             /* ---- Mobile-only layout fixes (desktop is left untouched) ---- */
-            /* 1. Top interactive demo: the iframe's 5/4 frame is too short on a
+            /* 1. Top interactive demo: the shared 4/5 panel is too short on a
                phone, so the concept-detail card overflows and gets clipped.
-               Give the frame a taller fixed height on mobile so the full card
+               Give the panel a taller fixed height on mobile so the full card
                is always visible. */
-            .demo-frame {
-                aspect-ratio: auto !important;
-                height: 560px !important;
+            .blog-cover .cover-frame {
+                aspect-ratio: auto;
+                height: 560px;
             }
             /* 2. Make every figure span the full content width (the single-plot
                cards are capped at 62% on desktop, which leaves them tiny here). */
@@ -160,9 +160,9 @@
                 </div>
             </div>
 
-            <div class="blog-cover" style="width: 100% !important; overflow: hidden; align-items: stretch;">
-                <div class="demo-frame" style="width: 100%; background: rgba(255, 255, 255, 0.9); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 6px rgba(0,0,0,0.12), inset 0 0 0 1px rgba(255,255,255,0.6); aspect-ratio: 5 / 4;">
-                    <iframe src="concept_performance_map.html" title="Concept Performance Map (interactive demo)" loading="lazy" scrolling="no" style="border: none !important; outline: none !important; box-shadow: none !important; display: block; width: 100%; height: 100%;"></iframe>
+            <div class="blog-cover" style="width: 100% !important; overflow: hidden; align-items: center;">
+                <div class="cover-frame flush">
+                    <iframe src="concept_performance_map.html" title="Concept Performance Map (interactive demo)" loading="lazy" scrolling="no" style="outline: none !important; box-shadow: none !important;"></iframe>
                 </div>
             </div>
         </div>

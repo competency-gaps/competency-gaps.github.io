@@ -1701,18 +1701,39 @@ div.container.blog#first-content div.blog-title .blog-intro p.venue + h1.title {
   flex: none;
 }
 
-/* The frosted frame around the hero figure. */
+/* The frosted panel beside the title that holds each page's teaser. Every
+   site uses this one box, so the panel is the same size on all of them: the
+   width of the hero column and a quarter taller than it is wide. Content is
+   centred vertically; a teaser that wants the whole height takes it with
+   height: 100%. */
 .cover-frame {
+  box-sizing: border-box;
   width: 100%;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: rgba(255, 255, 255, 0.9);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
   padding: 14px;
 }
+/* An embedded page sets its own padding. */
+.cover-frame.flush {
+  padding: 0;
+}
+.cover-frame > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 .cover-frame img {
   display: block;
   width: 100%;
+  min-height: 0;
+  object-fit: contain;
   margin: 0 0 10px 0;
   padding: 0;
 }
