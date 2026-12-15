@@ -1690,7 +1690,7 @@ div.container.blog#first-content div.blog-title .blog-intro p.venue + h1.title {
    pill: fully rounded, 38px tall, 13px semibold in sentence case. */
 .button.icon.frosted {
   vertical-align: middle;
-  margin: 0;
+  margin: 4px;
   height: 38px;
   padding: 0 17px 0 14px;
   border-radius: 999px;
@@ -1701,12 +1701,17 @@ div.container.blog#first-content div.blog-title .blog-intro p.venue + h1.title {
   background-color: rgba(255, 255, 255, 0.45);
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
 }
-/* The buttons wrap in a flex row with one even 8px gap, across and down,
-   so the markup needs no &nbsp; separators between them. */
+/* The buttons sit on one line when they fit. When they do not, the lines
+   are balanced (text-wrap: balance), so five buttons break 3 + 2 and four
+   2 + 2, never leaving one alone on the last line. They are 8px apart across
+   and down: each has a 4px margin and the row pulls 4px out on every side.
+   font-size: 0 drops the space the markup's line breaks would add between
+   them (the buttons set their own 13px), so the markup needs no &nbsp;
+   separators. Browsers without text-wrap: balance wrap as usual. */
 div.container.blog#first-content div.blog-title .blog-intro .info > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  margin: -4px;
+  font-size: 0;
+  text-wrap: balance;
 }
 /* Each button leads with a line icon, inlined as
    <svg class="btn-icon" viewBox="0 0 24 24">. The icons are Lucide's
